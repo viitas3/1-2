@@ -7,6 +7,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
+import java.time.format.DateTimeFormatter;
 import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
@@ -23,6 +24,7 @@ import java.util.stream.Collectors;
 public class AbsenceAnalysisService {
 
     private static final Logger log = LoggerFactory.getLogger(AbsenceAnalysisService.class);
+    private static final DateTimeFormatter DATE_FORMATTER = DateTimeFormatter.ofPattern("dd.MM.yyyy");
 
     /**
      * Головний метод: аналізує записи і будує звіт.
@@ -54,8 +56,11 @@ public class AbsenceAnalysisService {
                         Collectors.groupingBy(
                                 AbsenceRecord::category,
                                 Collectors.mapping(
-                                        AbsenceRecord::studentName,
-                                        Collectors.toList()    // список імен (може повторюватись)
+                                        record -> {
+                                            String dateStr = record.date() != null ? record.date().format(DATE_FORMATTER) : "Невідома дата";
+                                            return String.format("%s (%s)", record.studentName(), dateStr);
+                                        },
+                                        Collectors.toList()    // список імен з датою
                                 )
                         )
                 ));

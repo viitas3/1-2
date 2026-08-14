@@ -123,12 +123,12 @@ class AbsenceAnalysisServiceTest {
         List<String> sickInKN11 = report.studentsFor("КН-11", AbsenceCategory.SICK);
         assertThat(sickInKN11)
                 .hasSize(2)
-                .contains("Іваненко Іван", "Сидоренко Олег");
+                .contains("Іваненко Іван (01.09.2026)", "Сидоренко Олег (02.09.2026)");
 
         List<String> hospitalInKN11 = report.studentsFor("КН-11", AbsenceCategory.HOSPITAL);
         assertThat(hospitalInKN11)
                 .hasSize(1)
-                .containsExactly("Петренко Марія");
+                .containsExactly("Петренко Марія (01.09.2026)");
     }
 
     @Test

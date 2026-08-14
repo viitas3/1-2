@@ -1,0 +1,33 @@
+spring:
+  application:
+    name: student-absence-tracker
+
+  # ✅ SMTP налаштування для відправки email
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: ${SMTP_USERNAME:masych.vitaliy@gmail.com}
+    password: ${SMTP_PASSWORD}            # ← задати через змінну середовища, НЕ хардкодити!
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+
+# ✅ Налаштування Google Sheets
+google:
+  sheets:
+    spreadsheet-id: 1PdjsrJ3nvgP3H6FobjLpEQAAy2zwIRrveVXj6Ir4da0
+    range: Лист1!A1:F8                     # ← назва аркуша українською
+    credentials-path: google-credentials.json  # ← файл у src/main/resources (в .gitignore!)
+
+# ✅ Налаштування звіту
+report:
+  recipients:
+    - masych.vitaliy@gmail.com             # ← надсилаємо собі для тесту
+  subject: "Звіт відвідуваності студентів"
+
+# ✅ Розклад cron
+scheduler:
+  cron: "0 0 8 * * *"   # щодня о 08:00 (секунда хвилина година день місяць день_тижня)
